@@ -1,0 +1,343 @@
+{
+  "info": {
+    "name": "Clinic Management System API",
+    "description": "Full CRUD coverage for the Clinic MongoDB + Express.js REST API: patients, doctors, departments, appointments, billing, medical-records. Create requests save the new document's _id into a collection variable so the Get/Update/Delete requests below them work immediately.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api" },
+    { "key": "patientId", "value": "" },
+    { "key": "doctorId", "value": "" },
+    { "key": "departmentId", "value": "" },
+    { "key": "appointmentId", "value": "" },
+    { "key": "billId", "value": "" },
+    { "key": "recordId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Patients",
+      "item": [
+        {
+          "name": "Create Patient",
+          "event": [{ "listen": "test", "script": { "exec": [
+            "if (pm.response.code === 201) { pm.collectionVariables.set('patientId', pm.response.json().data._id); }"
+          ] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"first_name\": \"Sara\",\n  \"last_name\": \"Ali\",\n  \"date_of_birth\": \"1998-04-12\",\n  \"gender\": \"Female\",\n  \"phone\": \"70123456\",\n  \"email\": \"sara@example.com\"\n}" },
+            "url": { "raw": "{{baseUrl}}/patients", "host": ["{{baseUrl}}"], "path": ["patients"] }
+          }
+        },
+        {
+          "name": "Get All Patients (paginated)",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/patients?page=1&limit=10", "host": ["{{baseUrl}}"], "path": ["patients"], "query": [
+              { "key": "page", "value": "1" }, { "key": "limit", "value": "10" }
+            ] }
+          }
+        },
+        {
+          "name": "Get Patient by ID",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/patients/{{patientId}}", "host": ["{{baseUrl}}"], "path": ["patients", "{{patientId}}"] }
+          }
+        },
+        {
+          "name": "Update Patient",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"phone\": \"70999888\"\n}" },
+            "url": { "raw": "{{baseUrl}}/patients/{{patientId}}", "host": ["{{baseUrl}}"], "path": ["patients", "{{patientId}}"] }
+          }
+        },
+        {
+          "name": "Delete Patient",
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "{{baseUrl}}/patients/{{patientId}}", "host": ["{{baseUrl}}"], "path": ["patients", "{{patientId}}"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Departments",
+      "item": [
+        {
+          "name": "Create Department",
+          "event": [{ "listen": "test", "script": { "exec": [
+            "if (pm.response.code === 201) { pm.collectionVariables.set('departmentId', pm.response.json().data._id); }"
+          ] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Cardiology\",\n  \"location\": \"Building A\"\n}" },
+            "url": { "raw": "{{baseUrl}}/departments", "host": ["{{baseUrl}}"], "path": ["departments"] }
+          }
+        },
+        {
+          "name": "Get All Departments (paginated)",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/departments?page=1&limit=10", "host": ["{{baseUrl}}"], "path": ["departments"], "query": [
+              { "key": "page", "value": "1" }, { "key": "limit", "value": "10" }
+            ] }
+          }
+        },
+        {
+          "name": "Get Department by ID",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/departments/{{departmentId}}", "host": ["{{baseUrl}}"], "path": ["departments", "{{departmentId}}"] }
+          }
+        },
+        {
+          "name": "Update Department",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"location\": \"Building B\"\n}" },
+            "url": { "raw": "{{baseUrl}}/departments/{{departmentId}}", "host": ["{{baseUrl}}"], "path": ["departments", "{{departmentId}}"] }
+          }
+        },
+        {
+          "name": "Delete Department",
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "{{baseUrl}}/departments/{{departmentId}}", "host": ["{{baseUrl}}"], "path": ["departments", "{{departmentId}}"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Doctors",
+      "item": [
+        {
+          "name": "Create Doctor",
+          "event": [{ "listen": "test", "script": { "exec": [
+            "if (pm.response.code === 201) { pm.collectionVariables.set('doctorId', pm.response.json().data._id); }"
+          ] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"first_name\": \"Omar\",\n  \"last_name\": \"Hassan\",\n  \"specialty\": \"Cardiology\",\n  \"department\": \"{{departmentId}}\",\n  \"phone\": \"71111222\",\n  \"email\": \"omar@example.com\",\n  \"hire_date\": \"2020-01-15\"\n}" },
+            "url": { "raw": "{{baseUrl}}/doctors", "host": ["{{baseUrl}}"], "path": ["doctors"] }
+          }
+        },
+        {
+          "name": "Get All Doctors (paginated)",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/doctors?page=1&limit=10", "host": ["{{baseUrl}}"], "path": ["doctors"], "query": [
+              { "key": "page", "value": "1" }, { "key": "limit", "value": "10" }
+            ] }
+          }
+        },
+        {
+          "name": "Get Doctor by ID",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/doctors/{{doctorId}}", "host": ["{{baseUrl}}"], "path": ["doctors", "{{doctorId}}"] }
+          }
+        },
+        {
+          "name": "Update Doctor",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"phone\": \"71000000\"\n}" },
+            "url": { "raw": "{{baseUrl}}/doctors/{{doctorId}}", "host": ["{{baseUrl}}"], "path": ["doctors", "{{doctorId}}"] }
+          }
+        },
+        {
+          "name": "Delete Doctor",
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "{{baseUrl}}/doctors/{{doctorId}}", "host": ["{{baseUrl}}"], "path": ["doctors", "{{doctorId}}"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Appointments",
+      "item": [
+        {
+          "name": "Create Appointment",
+          "event": [{ "listen": "test", "script": { "exec": [
+            "if (pm.response.code === 201) { pm.collectionVariables.set('appointmentId', pm.response.json().data._id); }"
+          ] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"patient\": \"{{patientId}}\",\n  \"doctor\": \"{{doctorId}}\",\n  \"appointment_date\": \"2026-06-25T10:00:00Z\",\n  \"status\": \"scheduled\",\n  \"notes\": \"First consultation\"\n}" },
+            "url": { "raw": "{{baseUrl}}/appointments", "host": ["{{baseUrl}}"], "path": ["appointments"] }
+          }
+        },
+        {
+          "name": "Get All Appointments (paginated)",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/appointments?page=1&limit=10", "host": ["{{baseUrl}}"], "path": ["appointments"], "query": [
+              { "key": "page", "value": "1" }, { "key": "limit", "value": "10" }
+            ] }
+          }
+        },
+        {
+          "name": "Get Appointment by ID",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/appointments/{{appointmentId}}", "host": ["{{baseUrl}}"], "path": ["appointments", "{{appointmentId}}"] }
+          }
+        },
+        {
+          "name": "Update Appointment",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"status\": \"completed\"\n}" },
+            "url": { "raw": "{{baseUrl}}/appointments/{{appointmentId}}", "host": ["{{baseUrl}}"], "path": ["appointments", "{{appointmentId}}"] }
+          }
+        },
+        {
+          "name": "Delete Appointment",
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "{{baseUrl}}/appointments/{{appointmentId}}", "host": ["{{baseUrl}}"], "path": ["appointments", "{{appointmentId}}"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Billing",
+      "item": [
+        {
+          "name": "Create Bill",
+          "event": [{ "listen": "test", "script": { "exec": [
+            "if (pm.response.code === 201) { pm.collectionVariables.set('billId', pm.response.json().data._id); }"
+          ] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"appointment\": \"{{appointmentId}}\",\n  \"patient\": \"{{patientId}}\",\n  \"total_amount\": 150.00,\n  \"paid_amount\": 150.00,\n  \"payment_status\": \"paid\",\n  \"bill_date\": \"2025-07-01\"\n}" },
+            "url": { "raw": "{{baseUrl}}/billing", "host": ["{{baseUrl}}"], "path": ["billing"] }
+          }
+        },
+        {
+          "name": "Get All Bills (paginated)",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/billing?page=1&limit=10", "host": ["{{baseUrl}}"], "path": ["billing"], "query": [
+              { "key": "page", "value": "1" }, { "key": "limit", "value": "10" }
+            ] }
+          }
+        },
+        {
+          "name": "Get Bill by ID",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/billing/{{billId}}", "host": ["{{baseUrl}}"], "path": ["billing", "{{billId}}"] }
+          }
+        },
+        {
+          "name": "Update Bill",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"paid_amount\": 150.00,\n  \"payment_status\": \"paid\"\n}" },
+            "url": { "raw": "{{baseUrl}}/billing/{{billId}}", "host": ["{{baseUrl}}"], "path": ["billing", "{{billId}}"] }
+          }
+        },
+        {
+          "name": "Delete Bill",
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "{{baseUrl}}/billing/{{billId}}", "host": ["{{baseUrl}}"], "path": ["billing", "{{billId}}"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Medical Records",
+      "item": [
+        {
+          "name": "Create Medical Record",
+          "event": [{ "listen": "test", "script": { "exec": [
+            "if (pm.response.code === 201) { pm.collectionVariables.set('recordId', pm.response.json().data._id); }"
+          ] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"appointment\": \"{{appointmentId}}\",\n  \"diagnosis\": \"Common cold\",\n  \"treatment\": \"Rest and fluids\",\n  \"prescription\": \"Paracetamol 500mg\",\n  \"follow_up_date\": \"2026-07-01\"\n}" },
+            "url": { "raw": "{{baseUrl}}/medical-records", "host": ["{{baseUrl}}"], "path": ["medical-records"] }
+          }
+        },
+        {
+          "name": "Get All Medical Records (paginated)",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/medical-records?page=1&limit=10", "host": ["{{baseUrl}}"], "path": ["medical-records"], "query": [
+              { "key": "page", "value": "1" }, { "key": "limit", "value": "10" }
+            ] }
+          }
+        },
+        {
+          "name": "Get Medical Record by ID",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/medical-records/{{recordId}}", "host": ["{{baseUrl}}"], "path": ["medical-records", "{{recordId}}"] }
+          }
+        },
+        {
+          "name": "Update Medical Record",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"treatment\": \"Rest, fluids, and follow-up in 1 week\"\n}" },
+            "url": { "raw": "{{baseUrl}}/medical-records/{{recordId}}", "host": ["{{baseUrl}}"], "path": ["medical-records", "{{recordId}}"] }
+          }
+        },
+        {
+          "name": "Delete Medical Record",
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "{{baseUrl}}/medical-records/{{recordId}}", "host": ["{{baseUrl}}"], "path": ["medical-records", "{{recordId}}"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Error Handling Examples",
+      "item": [
+        {
+          "name": "404 - Unknown Route",
+          "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/not-a-real-route", "host": ["{{baseUrl}}"], "path": ["not-a-real-route"] } }
+        },
+        {
+          "name": "400 - Invalid ObjectId",
+          "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/patients/not-a-valid-id", "host": ["{{baseUrl}}"], "path": ["patients", "not-a-valid-id"] } }
+        },
+        {
+          "name": "400 - Validation Error (missing required fields)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"first_name\": \"NoEmailPatient\"\n}" },
+            "url": { "raw": "{{baseUrl}}/patients", "host": ["{{baseUrl}}"], "path": ["patients"] }
+          }
+        },
+        {
+          "name": "409 - Duplicate Email",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"first_name\": \"Sara\",\n  \"last_name\": \"Ali\",\n  \"date_of_birth\": \"1998-04-12\",\n  \"gender\": \"Female\",\n  \"phone\": \"70123456\",\n  \"email\": \"sara@example.com\"\n}" },
+            "url": { "raw": "{{baseUrl}}/patients", "host": ["{{baseUrl}}"], "path": ["patients"] }
+          }
+        }
+      ]
+    }
+  ]
+}
